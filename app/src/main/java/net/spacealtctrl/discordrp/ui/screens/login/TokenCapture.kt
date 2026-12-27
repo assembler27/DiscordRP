@@ -1,7 +1,6 @@
 package net.spacealtctrl.discordrp.ui.screens.login
 
 import android.annotation.SuppressLint
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -37,9 +36,8 @@ private const val CAPTURE_WINDOW_MS = 20_000L
 
 private const val CLEANUP_TIMEOUT_MS = 3_000L
 
-private const val FALLBACK_UA =
-    "Mozilla/5.0 (Linux; Android 14; SM-S921U; Build/UP1A.231005.007) " +
-        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.363"
+private const val LOGIN_UA =
+    "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"
 
 private fun tokenFromEvaluation(raw: String?): String? {
     if (raw.isNullOrBlank() || raw == "null") return null
@@ -118,9 +116,7 @@ fun TokenCapture(onToken: (String) -> Unit) {
                 settings.setGeolocationEnabled(false)
                 settings.mediaPlaybackRequiresUserGesture = true
                 settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-                if (Build.MANUFACTURER.equals("motorola", ignoreCase = true)) {
-                    settings.userAgentString = FALLBACK_UA
-                }
+                settings.userAgentString = LOGIN_UA
 
                 webViewClient = object : WebViewClient() {
                     private var capturing = false
